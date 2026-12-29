@@ -847,7 +847,7 @@
       state.sessionPin = null;
       renderAll();
       if (hadStamp) renderParent(true);
-      showToast('아이 모드로 바꿨어요');
+      showToast('하율 모드로 바꿨어요');
     });
     $('momModeBtn').addEventListener('click', () => {
       if (state.mode === 'mom') return;
