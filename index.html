@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBE7A1">
+  <meta name="description" content="아이와 함께 하루씩 채워 가는 겨울방학 할 일 노트">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="겨울방학 노트">
+  <title>겨울방학 할 일 노트</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ===== 머리글 ===== -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">📒</div>
+        <div class="brand-text">
+          <h1 class="note-title" id="noteTitle">겨울방학 할 일 노트</h1>
+          <div class="status-line">
+            <span class="badge badge-trial" id="connBadge">체험 모드 · 시트 연결 전</span>
+            <span class="save-state" id="saveState">이 기기에 저장됨</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-row">
+        <div class="mode-switch" role="tablist" aria-label="모드 선택">
+          <button type="button" id="kidModeBtn" class="mode-btn active" role="tab" aria-selected="true">🧒 아이 모드</button>
+          <button type="button" id="momModeBtn" class="mode-btn" role="tab" aria-selected="false">🔒 엄마 모드</button>
+        </div>
+        <button type="button" id="refreshBtn" class="icon-btn" aria-label="새로고침" title="새로고침">↻</button>
+      </div>
+    </header>
+
+    <!-- ===== 노트 본문 ===== -->
+    <main class="notebook" id="notebook">
+      <span class="tape tape-left" aria-hidden="true"></span>
+      <span class="tape tape-right" aria-hidden="true"></span>
+
+      <!-- 날짜 -->
+      <section class="date-bar" aria-label="날짜">
+        <button type="button" class="nav-arrow" id="prevDayBtn" aria-label="이전 날">‹</button>
+        <div class="date-center">
+          <div class="date-line">
+            <span class="date-prefix" id="datePrefix">오늘은</span>
+            <span class="date-big" id="dateBig">12월 29일</span>
+            <span class="weekday-chip" id="weekdayChip">화요일</span>
+          </div>
+          <button type="button" id="backTodayBtn" class="today-chip hidden">오늘로 돌아가기</button>
+        </div>
+        <button type="button" class="nav-arrow" id="nextDayBtn" aria-label="다음 날">›</button>
+      </section>
+
+      <!-- 날씨 -->
+      <section class="weather-block" aria-label="오늘 날씨">
+        <span class="mini-label">오늘 날씨</span>
+        <div class="weather-chips" id="weatherChips">
+          <button type="button" class="weather-chip" data-weather="sunny" aria-pressed="false"><span class="w-emoji">☀️</span><span class="w-text">맑음</span></button>
+          <button type="button" class="weather-chip" data-weather="partly" aria-pressed="false"><span class="w-emoji">⛅</span><span class="w-text">구름조금</span></button>
+          <button type="button" class="weather-chip" data-weather="cloudy" aria-pressed="false"><span class="w-emoji">☁️</span><span class="w-text">흐림</span></button>
+          <button type="button" class="weather-chip" data-weather="rain" aria-pressed="false"><span class="w-emoji">🌧️</span><span class="w-text">비</span></button>
+          <button type="button" class="weather-chip" data-weather="snow" aria-pressed="false"><span class="w-emoji">❄️</span><span class="w-text">눈</span></button>
+        </div>
+      </section>
+
+      <!-- 오늘의 할 일 -->
+      <section class="section todos-section" aria-labelledby="todosTitle">
+        <div class="section-head">
+          <h2 id="todosTitle"><span class="hl">오늘의 할 일</span></h2>
+          <span class="count-badge" id="todoCount">0 / 5</span>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+        <p class="empty-hint hidden" id="todoEmpty">아직 할 일이 없어요. 엄마 모드에서 적어 줄 수 있어요.</p>
+        <button type="button" id="addTodoBtn" class="add-todo hidden">＋ 할 일 추가</button>
+      </section>
+
+      <!-- 어떤 책을 읽었나요? -->
+      <section class="section books-section" aria-labelledby="booksTitle">
+        <div class="section-head">
+          <h2 id="booksTitle"><span class="hl">어떤 책을 읽었나요?</span></h2>
+          <span class="hint-text">다 읽으면 동그라미를 콕!</span>
+        </div>
+        <div class="book-list" id="bookList"></div>
+      </section>
+
+      <!-- 고맙습니다 -->
+      <section class="section thanks-section" aria-labelledby="thanksTitle">
+        <div class="section-head">
+          <h2 id="thanksTitle"><span class="hl">고맙습니다</span></h2>
+        </div>
+        <div class="thanks-list" id="thanksList"></div>
+      </section>
+
+      <!-- 보호자 확인 -->
+      <section class="section parent-section" aria-labelledby="parentTitle">
+        <div class="section-head">
+          <h2 id="parentTitle"><span class="hl">보호자 확인</span></h2>
+        </div>
+        <div class="parent-area" id="parentArea"></div>
+      </section>
+
+      <!-- 스티커 모아보기 -->
+      <section class="section calendar-section" aria-labelledby="calTitle">
+        <div class="section-head">
+          <h2 id="calTitle"><span class="hl">스티커 모아보기</span></h2>
+          <span class="star-total" id="monthStarCount">⭐ 0개</span>
+        </div>
+        <div class="cal-nav">
+          <button type="button" class="cal-arrow" id="calPrev" aria-label="이전 달">‹</button>
+          <span class="cal-month" id="calMonthTitle">2026년 12월</span>
+          <button type="button" class="cal-arrow" id="calNext" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="cal-legend"><span class="legend-star">⭐</span> 오늘의 할 일을 모두 하면 노란 별 스티커가 붙어요!</p>
+      </section>
+
+      <!-- 엄마 모드: 시트 연결 설정 -->
+      <section class="section settings-section hidden" id="settingsSection" aria-labelledby="settingsTitle">
+        <div class="section-head">
+          <h2 id="settingsTitle"><span class="hl">시트 연결 설정</span></h2>
+        </div>
+        <p class="settings-help">Google 시트와 연결하면 엄마 폰과 아이 폰이 <b>같은 노트</b>를 봐요. Apps Script 웹 앱 주소를 붙여넣고 저장해 주세요.</p>
+        <label class="field-label" for="apiUrlInput">Apps Script 웹 앱 URL</label>
+        <input id="apiUrlInput" class="text-field" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+        <div class="settings-buttons">
+          <button type="button" id="saveApiBtn" class="btn btn-primary">저장하고 연결</button>
+          <button type="button" id="testApiBtn" class="btn btn-ghost">연결 테스트</button>
+          <button type="button" id="clearApiBtn" class="btn btn-ghost">연결 해제</button>
+        </div>
+        <p class="settings-status" id="apiStatus" role="status"></p>
+
+        <div class="pin-trial" id="pinTrialBox">
+          <label class="field-label" for="localPinInput">체험 모드 보호자 PIN (숫자 4자리)</label>
+          <div class="pin-trial-row">
+            <input id="localPinInput" class="text-field pin-field" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234">
+            <button type="button" id="savePinBtn" class="btn btn-ghost">PIN 변경</button>
+          </div>
+        </div>
+        <p class="settings-note">시트를 연결하면 보호자 PIN은 스프레드시트 <b>config</b> 탭의 <code>parent_pin</code> 값(기본 <code>1234</code>)을 따라요. 노트 제목도 <code>note_title</code> 값으로 바뀌어요.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span id="lastSyncText">아이·엄마 같은 기기라면 그대로, 다른 기기와 나누려면 시트를 연결해 주세요.</span>
+    </footer>
+  </div>
+
+  <!-- PIN 입력 모달 -->
+  <div id="modalRoot"></div>
+  <!-- 알림 토스트 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- 축하 이펙트 -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
